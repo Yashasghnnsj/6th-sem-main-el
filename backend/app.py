@@ -1036,7 +1036,6 @@ def detect_and_log_disease():
 
 
 from database import get_or_create_user, create_farm, get_user_farms, log_daily_activity, get_farm_logs
-from icar_rag_service import icar_rag
 from yield_prediction import YieldPredictor
 from weather_disease_risk import WeatherDiseaseRiskCalculator
 
@@ -1088,12 +1087,6 @@ def get_daily_plan(farm_id):
     
     crop = farm["crop_name"]
     user = get_or_create_user(user_id)
-    
-    # Get ICAR Guidelines
-    icar_matches = icar_rag.get_dap_specific_guidelines(crop, dap)
-    icar_context = json.dumps(icar_matches) if icar_matches else "No specific ICAR guidelines for this exact DAP. Refer to general crop stage practices."
-    
-    # Get Real-time weather
     weather = WeatherDiseaseRiskCalculator.get_simulated_weather()
     weather_context = f"{weather['temperature_celsius']}C, Humidity: {weather['humidity_percent']}%, Rain: {weather['rainfall_mm']}mm"
     
@@ -1102,16 +1095,20 @@ def get_daily_plan(farm_id):
     disease_history = [l for l in logs if l.get("disease_notes") and l["disease_notes"] != "[]"]
     yield_pred = YieldPredictor.predict_yield(crop, dap, disease_history, weather_history=[weather])
     
-    # Synthesize Advice via RAG + LLM
+    # Synthesize Advice via LLM
     user_context = f"Name: {user['name']}, Region: {user['region']}, Language: {user['language']}"
-    advice = icar_rag.synthesize_advice(user_context, dap, weather_context, "Monitor for seasonal pests.", icar_context)
+    prompt = f"The user is a farmer: {user_context}. The crop is {crop} at {dap} days after planting. The weather is {weather_context}. Give a short, helpful daily cultivation advice."
+    
+    try:
+        advice = call_openrouter(prompt)
+    except Exception as e:
+        advice = f"Monitor crop health. Weather is {weather_context}."
     
     return jsonify({
         "success": True,
         "farm": farm,
         "dap": dap,
         "yield_prediction": yield_pred,
-        "icar_guidelines": icar_matches,
         "ai_advisory": advice,
         "weather": weather
     })
