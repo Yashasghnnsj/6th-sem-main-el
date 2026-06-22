@@ -1,0 +1,26 @@
+export const primary = '#1B5E20';
+export const primaryLight = '#2E7D32';
+export const primaryDark = '#0D3310';
+export const accent = '#84CC16';
+export const secondary = '#D4A017';
+export const secondaryLight = '#F0C040';
+export const background = '#FAF9F6';
+export const card = '#FFFFFF';
+export const textPrimary = '#1A1A1A';
+export const textSecondary = '#6B7280';
+export const textLight = '#9CA3AF';
+export const border = '#E5E7EB';
+export const error = '#DC2626';
+export const success = '#16A34A';
+export const warning = '#F59E0B';
+export const info = '#3B82F6';
+export const soil = '#8B4513';
+export const weather = '#0284C7';
+export const market = '#7C3AED';
+export const disease = '#DC2626';
+export const chatBg = '#0C0A09';
+export const chatBubble = '#1E1E1E';
+
+export const spacing = { xs: 4, sm: 8, md: 16, lg: 24, xl: 32, xxl: 48 };
+export const fontSize = { xs: 10, sm: 12, md: 14, lg: 16, xl: 18, xxl: 22, title: 26, hero: 32 };
+export const shadow = { shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 8, elevation: 3 };

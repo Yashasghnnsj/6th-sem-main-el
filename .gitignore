@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.cache/
+*.log
+.DS_Store
+Thumbs.db
+android/.gradle/
+android/build/
+android/app/build/
+android/captures/
+android/.externalNativeBuild/
+*.apk
+*.aab
+*.zip
+.env
+*.local

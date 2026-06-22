@@ -1,0 +1,64 @@
+{
+  "expo": {
+    "name": "KrishiVigyan AI",
+    "slug": "krishivigyan-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": false,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#1a4d2e"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.krishivigyan.mobile"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#1a4d2e"
+      },
+      "package": "com.krishivigyan.mobile",
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.INTERNET",
+        "android.permission.RECORD_AUDIO"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow KrishiVigyan AI to access your photos for disease detection",
+          "cameraPermission": "Allow KrishiVigyan AI to access your camera for disease detection"
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Allow KrishiVigyan AI to use your location for weather and soil data",
+          "locationWhenInUsePermission": "Allow KrishiVigyan AI to use your location for weather and soil data"
+        }
+      ],
+      "expo-asset",
+      "expo-font",
+      "expo-secure-store"
+    ],
+    "extra": {
+      "apiBaseUrl": "http://10.0.2.2:5001",
+      "eas": {
+        "projectId": "af687a5c-cdaf-4a01-b303-7072efe1c926"
+      }
+    },
+    "owner": "yashas_hd"
+  }
+}
